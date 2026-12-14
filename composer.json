@@ -22,7 +22,7 @@
     ],
     "require": {
         "php": "^8.3",
-        "guzzlehttp/psr7": "^2.0",
+        "guzzlehttp/psr7": "^3.6",
         "illuminate/contracts": "^12.0|^13.0",
         "illuminate/http": "^12.0|^13.0",
         "illuminate/support": "^12.0|^13.0",
