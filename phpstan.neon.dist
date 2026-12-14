@@ -1,0 +1,8 @@
+parameters:
+    level: max
+    paths:
+        - src
+        - tests/Models
+        - tests/TestCase.php
+        - tests/Types
+    tmpDir: build/phpstan

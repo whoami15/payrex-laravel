@@ -1,0 +1,103 @@
+<?php
+
+declare(strict_types=1);
+
+namespace LegionHQ\LaravelPayrex\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use LegionHQ\LaravelPayrex\Exceptions\WebhookVerificationException;
+use LegionHQ\LaravelPayrex\WebhookSignature;
+use SensitiveParameter;
+use SensitiveParameterValue;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+
+final class VerifyWebhookSignature
+{
+    /**
+     * The callback that resolves the webhook secret(s) for a request.
+     *
+     * @var (Closure(Request): (string|array<int, string>|null))|null
+     */
+    protected static ?Closure $secretResolver = null;
+
+    protected readonly SensitiveParameterValue $webhookSecret;
+
+    /** @param  string|array<int, string>  $webhookSecret */
+    public function __construct(
+        #[SensitiveParameter]
+        string|array $webhookSecret,
+        protected readonly int $tolerance = 300,
+    ) {
+        $this->webhookSecret = new SensitiveParameterValue($webhookSecret);
+    }
+
+    /**
+     * Verify the webhook signature and pass the request through.
+     *
+     * A missing webhook secret is a configuration error, so MissingWebhookSecretException
+     * bubbles as a reported 500 instead of being answered with a silent 403.
+     * A secret resolver that returns null has no secret for this request
+     * (such as an unknown tenant) and returns the same generic 403 message
+     * as a bad signature so callers cannot enumerate valid tenants.
+     *
+     * @param  Closure(Request): Response  $next
+     */
+    public function handle(Request $request, Closure $next): Response
+    {
+        $signature = $request->header('Payrex-Signature');
+
+        if (! is_string($signature) || trim($signature) === '') {
+            $exception = WebhookVerificationException::missingHeader();
+
+            throw new AccessDeniedHttpException($exception->getMessage(), $exception);
+        }
+
+        $secret = self::$secretResolver !== null
+            ? (self::$secretResolver)($request)
+            : $this->webhookSecret();
+
+        if ($secret === null) {
+            throw new AccessDeniedHttpException('Invalid webhook signature.');
+        }
+
+        try {
+            WebhookSignature::verifyHeader(
+                $request->getContent(),
+                $signature,
+                $secret,
+                $this->tolerance,
+            );
+        } catch (WebhookVerificationException $exception) {
+            throw new AccessDeniedHttpException('Invalid webhook signature.', $exception);
+        }
+
+        return $next($request);
+    }
+
+    /**
+     * Resolve the webhook secret(s) per request, for example per tenant, instead of using `payrex.webhook.secret`.
+     *
+     * Return null from the callback when the request belongs to no one you
+     * know; it is then refused with a 403. Return a single secret or a list
+     * of secrets during secret rotation. Pass null instead of a callback to
+     * go back to the configured secret.
+     *
+     * What the callback adds to Laravel's Context reaches your listeners,
+     * queued ones included, such as the tenant the webhook belongs to.
+     *
+     * @param  (Closure(Request): (string|array<int, string>|null))|null  $callback
+     */
+    public static function resolveSecretUsing(?Closure $callback): void
+    {
+        self::$secretResolver = $callback;
+    }
+
+    /** @return string|array<int, string> */
+    protected function webhookSecret(): string|array
+    {
+        /** @var string|array<int, string> */
+        return $this->webhookSecret->getValue();
+    }
+}

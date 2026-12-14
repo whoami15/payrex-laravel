@@ -1,0 +1,88 @@
+{
+    "id": "pi_xxxxx",
+    "resource": "payment_intent",
+    "amount": 149900,
+    "client_secret": "pi_xxxxx_secret_xxxxx",
+    "currency": "PHP",
+    "livemode": false,
+    "payment_methods": [
+        "card",
+        "gcash"
+    ],
+    "status": "succeeded",
+    "next_action": null,
+    "customer": null,
+    "amount_received": 149900,
+    "amount_capturable": 0,
+    "description": "Order 1001",
+    "metadata": null,
+    "payment_method_id": "pm_xxxxx",
+    "payment_method_options": {
+        "card": {
+            "request_three_d_secure": "any",
+            "capture_type": "manual"
+        }
+    },
+    "last_payment_error": null,
+    "latest_payment": {
+        "id": "pay_xxxxx",
+        "resource": "payment",
+        "amount": 149900,
+        "amount_refunded": 0,
+        "consolidated_net_amount": 149900,
+        "consolidated_status": "paid",
+        "billing": {
+            "name": "Juan Dela Cruz",
+            "email": "juan@example.com",
+            "phone": "09170000000",
+            "address": {
+                "line1": "123 Ayala Avenue",
+                "line2": null,
+                "city": "Makati",
+                "state": "Metro Manila",
+                "postal_code": "1226",
+                "country": "PH"
+            }
+        },
+        "currency": "PHP",
+        "description": "Order 1001",
+        "fee": 0,
+        "livemode": false,
+        "metadata": null,
+        "net_amount": 149900,
+        "payment_intent_id": "pi_xxxxx",
+        "status": "paid",
+        "customer": {
+            "id": "cus_xxxxx",
+            "resource": "customer",
+            "billing": null,
+            "billing_statement_prefix": null,
+            "currency": null,
+            "email": null,
+            "livemode": null,
+            "name": null,
+            "next_billing_statement_sequence_number": null,
+            "metadata": null,
+            "created_at": 0,
+            "updated_at": 0
+        },
+        "origin": "api",
+        "payment_method": {
+            "type": "card",
+            "payment_method_type": "card",
+            "card": {
+                "first6": "424242",
+                "last4": "4242",
+                "approval_code": "test",
+                "brand": "visa"
+            }
+        },
+        "refunded": false,
+        "created_at": 1774340541,
+        "updated_at": 1780482240
+    },
+    "return_url": "https://checkout.payrexhq.com/c/cs_xxxxx_secret_xxxxx",
+    "statement_descriptor": null,
+    "created_at": 1774340487,
+    "updated_at": 1774340541
+}

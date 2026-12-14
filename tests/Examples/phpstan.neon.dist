@@ -1,0 +1,16 @@
+parameters:
+    level: 8
+    paths:
+        - ../../build/examples
+    scanFiles:
+        - App.php
+    tmpDir: ../../build/phpstan-examples
+    ignoreErrors:
+        # Pest makes $this the test case of the application
+        - '#^Variable \$this might not be defined#'
+        - '#^Call to an undefined method \S+::post\(\)#'
+        # A sentence names a method without its arguments, such as `Payrex::withSecretKey()`
+        -
+            message: '#invoked with \d+ parameters?, | on a separate line |^Unable to resolve the template type #'
+            path: ../../build/examples/*/sentences.php
+    reportUnmatchedIgnoredErrors: false

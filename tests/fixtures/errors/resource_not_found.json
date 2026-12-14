@@ -1,0 +1,8 @@
+{
+    "errors": [
+        {
+            "code": "resource_not_found",
+            "detail": "Payment intent with id pi_doesnotexist does not exist. Provide a valid payment intent id."
+        }
+    ]
+}
