@@ -1,0 +1,99 @@
+<?php
+
+declare(strict_types=1);
+
+use Illuminate\Http\Request;
+use Illuminate\Routing\RouteCollection;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Route;
+use LegionHQ\LaravelPayrex\Enums\WebhookEventType;
+use LegionHQ\LaravelPayrex\Events\PaymentIntentSucceeded;
+use LegionHQ\LaravelPayrex\Facades\Payrex;
+use LegionHQ\LaravelPayrex\Http\Controllers\WebhookController;
+use LegionHQ\LaravelPayrex\Middleware\VerifyWebhookSignature;
+use LegionHQ\LaravelPayrex\Testing\WebhookPayload;
+
+it('delivers a signed webhook for an event type to the package route', function () {
+    Event::fake([PaymentIntentSucceeded::class]);
+
+    $this->postPayrexWebhook(WebhookEventType::PaymentIntentSucceeded, ['amount' => 25000])->assertOk();
+
+    Event::assertDispatched(PaymentIntentSucceeded::class, fn (PaymentIntentSucceeded $event) => $event->data()->amount === 25000);
+});
+
+it('delivers a whole payload', function () {
+    Event::fake([PaymentIntentSucceeded::class]);
+    $payload = WebhookPayload::make('payment_intent.succeeded', ['id' => 'pi_given']);
+
+    $this->postPayrexWebhook($payload)->assertOk();
+
+    Event::assertDispatched(PaymentIntentSucceeded::class, fn (PaymentIntentSucceeded $event) => $event->data()->id === 'pi_given');
+});
+
+it('signs with a test secret the route accepts when none is configured', function () {
+    Event::fake([PaymentIntentSucceeded::class]);
+    config(['payrex.webhook.secret' => '']);
+    app()->forgetInstance(VerifyWebhookSignature::class);
+
+    $this->postPayrexWebhook('payment_intent.succeeded')->assertOk();
+
+    Event::assertDispatched(PaymentIntentSucceeded::class);
+    expect(config('payrex.webhook.secret'))->toStartWith('whsk_');
+});
+
+it('signs with a test secret that constructEvent() accepts on a faked client', function () {
+    config(['payrex.webhook.secret' => '']);
+    app()->forgetInstance(VerifyWebhookSignature::class);
+    Payrex::fake();
+
+    Route::post('my-webhook', function (Request $request) {
+        $event = Payrex::constructEvent($request->getContent(), (string) $request->header('Payrex-Signature'));
+        Payrex::paymentIntents()->retrieve('pi_1');
+
+        return $event->eventType()->value;
+    });
+
+    $this->postPayrexWebhook('payment_intent.succeeded', uri: 'my-webhook')
+        ->assertOk()
+        ->assertContent('payment_intent.succeeded');
+
+    Payrex::assertSent('GET payment_intents/pi_1');
+});
+
+it('signs with the given secret', function () {
+    Event::fake([PaymentIntentSucceeded::class]);
+    VerifyWebhookSignature::resolveSecretUsing(fn () => 'whsk_tenant');
+
+    $this->postPayrexWebhook('payment_intent.succeeded')->assertForbidden();
+    $this->postPayrexWebhook('payment_intent.succeeded', secret: 'whsk_tenant')->assertOk();
+});
+
+it('forgets a webhook secret resolver when Laravel tears the test down', function () {
+    Event::fake([PaymentIntentSucceeded::class]);
+    VerifyWebhookSignature::resolveSecretUsing(fn (): ?string => null);
+
+    $this->postPayrexWebhook('payment_intent.succeeded')->assertForbidden();
+
+    $this->callBeforeApplicationDestroyedCallbacks();
+
+    $this->postPayrexWebhook('payment_intent.succeeded')->assertOk();
+});
+
+it('posts to a route of your own', function () {
+    Event::fake([PaymentIntentSucceeded::class]);
+    Route::post('tenants/webhook', WebhookController::class)->middleware(VerifyWebhookSignature::class);
+
+    $this->postPayrexWebhook('payment_intent.succeeded', uri: 'tenants/webhook')->assertOk();
+
+    Event::assertDispatched(PaymentIntentSucceeded::class);
+});
+
+it('says how to register the route when it is missing', function () {
+    $this->app['router']->setRoutes(new RouteCollection);
+
+    $this->postPayrexWebhook('payment_intent.succeeded');
+})->throws(LogicException::class, 'The PayRex webhook route is not registered.');
+
+it('refuses data together with a whole payload', function () {
+    $this->postPayrexWebhook(WebhookPayload::make('payment_intent.succeeded'), ['amount' => 1]);
+})->throws(InvalidArgumentException::class);

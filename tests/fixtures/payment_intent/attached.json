@@ -1,0 +1,43 @@
+{
+    "id": "pi_xxxxx",
+    "resource": "payment_intent",
+    "amount": 12000,
+    "client_secret": "pi_xxxxx_secret_xxxxx",
+    "currency": "PHP",
+    "livemode": false,
+    "payment_methods": [
+        "gcash"
+    ],
+    "status": "processing",
+    "next_action": null,
+    "customer": {
+        "id": "cus_xxxxx",
+        "resource": "customer",
+        "billing": null,
+        "billing_statement_prefix": "QTCC3YLZ",
+        "currency": "PHP",
+        "email": "juan@example.com",
+        "livemode": false,
+        "name": "Juan Dela Cruz",
+        "next_billing_statement_sequence_number": "1",
+        "metadata": null,
+        "created_at": 1794648620,
+        "updated_at": 1794648620
+    },
+    "amount_received": 0,
+    "amount_capturable": 0,
+    "description": "Attach capture",
+    "metadata": null,
+    "payment_method_id": "pm_xxxxx",
+    "payment_method_options": {
+        "card": {
+            "capture_type": "automatic"
+        }
+    },
+    "last_payment_error": null,
+    "latest_payment": null,
+    "return_url": null,
+    "statement_descriptor": null,
+    "created_at": 1794648755,
+    "updated_at": 1794648755
+}

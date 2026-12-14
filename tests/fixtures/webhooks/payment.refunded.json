@@ -1,0 +1,70 @@
+{
+  "id": "evt_xxxxx",
+  "resource": "event",
+  "type": "payment.refunded",
+  "data": {
+    "id": "pay_xxxxx",
+    "resource": "payment",
+    "amount": 149900,
+    "amount_refunded": 149900,
+    "consolidated_net_amount": 149900,
+    "consolidated_status": "paid",
+    "billing": {
+      "name": "Juan Dela Cruz",
+      "email": "juan@example.com",
+      "phone": "09170000000",
+      "address": {
+        "line1": "123 Ayala Avenue",
+        "line2": null,
+        "city": "Makati",
+        "state": "Metro Manila",
+        "postal_code": "1226",
+        "country": "PH"
+      }
+    },
+    "currency": "PHP",
+    "description": "Order 1001",
+    "fee": 0,
+    "livemode": false,
+    "metadata": null,
+    "net_amount": 149900,
+    "payment_intent_id": "pi_xxxxx",
+    "status": "paid",
+    "customer": {
+      "id": "cus_xxxxx",
+      "resource": "customer",
+      "billing": null,
+      "billing_statement_prefix": null,
+      "currency": null,
+      "email": null,
+      "livemode": null,
+      "name": null,
+      "next_billing_statement_sequence_number": null,
+      "metadata": null,
+      "created_at": 0,
+      "updated_at": 0
+    },
+    "origin": "api",
+    "payment_method": {
+      "type": "card",
+      "payment_method_type": "card",
+      "card": {
+        "first6": "424242",
+        "last4": "4242",
+        "approval_code": "test",
+        "brand": "visa"
+      }
+    },
+    "refunded": true,
+    "created_at": 1774340541,
+    "updated_at": 1780482240
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "previous_attributes": {
+    "amount_refunded": 0,
+    "refunded": false
+  },
+  "created_at": 1780482240,
+  "updated_at": 1780482240
+}

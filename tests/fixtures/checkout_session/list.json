@@ -1,0 +1,200 @@
+{
+  "resource": "list",
+  "has_more": true,
+  "data": [
+    {
+      "id": "cs_xxxxx",
+      "resource": "checkout_session",
+      "billing_details_collection": "always",
+      "customer_reference_id": "order-1001",
+      "customer_id": "cus_xxxxx",
+      "customer": {
+        "billing": null,
+        "currency": "PHP",
+        "email": "juan@example.com",
+        "livemode": false,
+        "name": "Juan Dela Cruz",
+        "metadata": {
+          "internal_id": "42"
+        },
+        "created_at": 1794559626,
+        "updated_at": 1794559626
+      },
+      "client_secret": "cs_xxxxx_secret_xxxxx",
+      "status": "active",
+      "currency": "PHP",
+      "line_items": [
+        {
+          "id": "cs_li_xxxxx",
+          "resource": "checkout_session_line_item",
+          "name": "Blue T-Shirt",
+          "amount": 10000,
+          "quantity": 2,
+          "description": null,
+          "image": null
+        },
+        {
+          "id": "cs_li_xxxxx",
+          "resource": "checkout_session_line_item",
+          "name": "Shipping",
+          "amount": 5000,
+          "quantity": 1,
+          "description": null,
+          "image": null
+        }
+      ],
+      "livemode": false,
+      "url": "https://checkout.payrexhq.com/c/cs_xxxxx_secret_xxxxx",
+      "payment_intent": {
+        "id": "pi_xxxxx",
+        "resource": "payment_intent",
+        "amount": 25000,
+        "client_secret": "pi_xxxxx_secret_xxxxx",
+        "currency": "PHP",
+        "livemode": false,
+        "payment_methods": [
+          "card",
+          "gcash"
+        ],
+        "status": "awaiting_payment_method",
+        "next_action": null,
+        "customer": {
+          "id": "cus_xxxxx",
+          "resource": "customer",
+          "billing": null,
+          "billing_statement_prefix": "A3SXOAW5",
+          "currency": "PHP",
+          "email": "juan@example.com",
+          "livemode": false,
+          "name": "Juan Dela Cruz",
+          "next_billing_statement_sequence_number": "1",
+          "metadata": {
+            "internal_id": "42"
+          },
+          "created_at": 1794559626,
+          "updated_at": 1794559626
+        },
+        "amount_received": 0,
+        "amount_capturable": 0,
+        "description": null,
+        "metadata": {
+          "order_id": "1001"
+        },
+        "payment_method_id": null,
+        "payment_method_options": {
+          "card": {
+            "request_three_d_secure": "any",
+            "capture_type": "automatic"
+          }
+        },
+        "last_payment_error": null,
+        "latest_payment": null,
+        "return_url": null,
+        "statement_descriptor": null,
+        "created_at": 1794559629,
+        "updated_at": 1794559629
+      },
+      "metadata": {
+        "order_id": "1001"
+      },
+      "statement_descriptor": null,
+      "success_url": "https://example.com/success",
+      "cancel_url": "https://example.com/cancel",
+      "payment_methods": [
+        "gcash",
+        "card"
+      ],
+      "payment_method_options": {
+        "card": {
+          "capture_type": "automatic"
+        }
+      },
+      "description": null,
+      "submit_type": "pay",
+      "expires_at": 1794646029,
+      "created_at": 1794559629,
+      "updated_at": 1794559629
+    },
+    {
+      "id": "cs_xxxxx",
+      "resource": "checkout_session",
+      "billing_details_collection": "always",
+      "customer_reference_id": null,
+      "customer_id": null,
+      "customer": null,
+      "client_secret": "cs_xxxxx_secret_xxxxx",
+      "status": "expired",
+      "currency": "PHP",
+      "line_items": [
+        {
+          "id": "cs_li_xxxxx",
+          "resource": "checkout_session_line_item",
+          "name": "Item B",
+          "amount": 20000,
+          "quantity": 1,
+          "description": "belongs to B",
+          "image": null
+        },
+        {
+          "id": "cs_li_xxxxx",
+          "resource": "checkout_session_line_item",
+          "name": "Item A",
+          "amount": 10000,
+          "quantity": 1,
+          "description": null,
+          "image": null
+        }
+      ],
+      "livemode": false,
+      "url": "https://checkout.payrexhq.com/c/cs_xxxxx_secret_xxxxx",
+      "payment_intent": {
+        "id": "pi_xxxxx",
+        "resource": "payment_intent",
+        "amount": 30000,
+        "client_secret": "pi_xxxxx_secret_xxxxx",
+        "currency": "PHP",
+        "livemode": false,
+        "payment_methods": [
+          "card"
+        ],
+        "status": "canceled",
+        "next_action": null,
+        "customer": null,
+        "amount_received": 0,
+        "amount_capturable": 0,
+        "description": null,
+        "metadata": null,
+        "payment_method_id": null,
+        "payment_method_options": {
+          "card": {
+            "request_three_d_secure": "any",
+            "capture_type": "automatic"
+          }
+        },
+        "last_payment_error": null,
+        "latest_payment": null,
+        "return_url": null,
+        "statement_descriptor": null,
+        "created_at": 1794550470,
+        "updated_at": 1794550472
+      },
+      "metadata": null,
+      "statement_descriptor": null,
+      "success_url": "https://example.com/ok",
+      "cancel_url": "https://example.com/cancel",
+      "payment_methods": [
+        "card"
+      ],
+      "payment_method_options": {
+        "card": {
+          "capture_type": "automatic"
+        }
+      },
+      "description": null,
+      "submit_type": "pay",
+      "expires_at": 1794636870,
+      "created_at": 1794550470,
+      "updated_at": 1794550472
+    }
+  ]
+}
