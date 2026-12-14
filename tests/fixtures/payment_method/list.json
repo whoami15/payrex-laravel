@@ -1,0 +1,33 @@
+{
+    "resource": "list",
+    "has_more": false,
+    "data": [
+        {
+            "id": "pm_xxxxx",
+            "resource": "payment_method",
+            "type": "gcash",
+            "details": {
+                "status": "authorized",
+                "phone": null
+            },
+            "billing_details": {
+                "name": "Juan Dela Cruz",
+                "email": "juan@example.com",
+                "phone": null,
+                "address": {
+                    "line1": null,
+                    "line2": null,
+                    "city": null,
+                    "state": null,
+                    "postal_code": null,
+                    "country": null
+                }
+            },
+            "livemode": false,
+            "metadata": null,
+            "allow_redisplay": "unspecified",
+            "created_at": 1794648689,
+            "updated_at": 1794648690
+        }
+    ]
+}
