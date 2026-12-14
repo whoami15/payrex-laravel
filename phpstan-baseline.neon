@@ -1,0 +1,6 @@
+parameters:
+    ignoreErrors:
+        -
+            identifier: generics.variance
+            path: src/Data/PayrexCursorPaginator.php
+            count: 2

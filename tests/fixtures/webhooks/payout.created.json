@@ -1,0 +1,25 @@
+{
+    "id": "evt_xxxxx",
+    "resource": "event",
+    "type": "payout.created",
+    "data": {
+        "id": "po_xxxxx",
+        "resource": "payout",
+        "amount": 1520294,
+        "destination": {
+            "account_name": "My Company XYZ",
+            "account_number": "123123217362122",
+            "bank_name": "My Test Bank"
+        },
+        "livemode": false,
+        "net_amount": 1500000,
+        "status": "pending",
+        "created_at": 1747235098,
+        "updated_at": 1747235098
+    },
+    "livemode": false,
+    "pending_webhooks": 1,
+    "previous_attributes": {},
+    "created_at": 1747235098,
+    "updated_at": 1747235098
+}

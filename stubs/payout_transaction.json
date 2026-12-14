@@ -1,0 +1,10 @@
+{
+    "id": "po_txn_xxxxx",
+    "resource": "payout_transaction",
+    "amount": 4569600,
+    "net_amount": 2664200,
+    "transaction_id": "pay_xxxxx",
+    "transaction_type": "payment",
+    "created_at": 1747235098,
+    "updated_at": 1747263620
+}
