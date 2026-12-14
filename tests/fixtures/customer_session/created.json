@@ -1,0 +1,36 @@
+{
+  "id": "cus_s_xxxxx",
+  "resource": "customer_session",
+  "customer_id": "cus_xxxxx",
+  "client_secret": "cus_s_xxxxx_secret_xxxxx",
+  "livemode": false,
+  "components": [
+    {
+      "component": "payment_element",
+      "feature": "payment_method_edit",
+      "value": "disabled"
+    },
+    {
+      "component": "payment_element",
+      "feature": "payment_method_redisplay",
+      "value": "enabled"
+    },
+    {
+      "component": "payment_element",
+      "feature": "payment_method_remove",
+      "value": "enabled"
+    },
+    {
+      "component": "payment_element",
+      "feature": "payment_method_save",
+      "value": "enabled"
+    }
+  ],
+  "expired": false,
+  "customer": {
+    "id": "cus_xxxxx"
+  },
+  "expired_at": 1794646027,
+  "created_at": 1794559627,
+  "updated_at": 1794559627
+}

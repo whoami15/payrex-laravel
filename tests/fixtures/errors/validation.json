@@ -1,0 +1,14 @@
+{
+  "errors": [
+    {
+      "code": "parameter_below_minimum",
+      "detail": "Provide a value greater than or equal 2000 for amount.",
+      "parameter": "amount"
+    },
+    {
+      "code": "parameter_invalid",
+      "detail": "The currency value USD is invalid.",
+      "parameter": "currency"
+    }
+  ]
+}

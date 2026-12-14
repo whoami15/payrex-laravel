@@ -1,0 +1,44 @@
+{
+    "id": "evt_xxxxx",
+    "data": {
+        "id": "si_xxxxx",
+        "usage": "off_session",
+        "status": "succeeded",
+        "customer": {
+            "id": "cus_xxxxx",
+            "name": "Juan Dela Cruz",
+            "email": "juan@example.com",
+            "billing": null,
+            "currency": "PHP",
+            "livemode": false,
+            "metadata": null,
+            "resource": "customer",
+            "created_at": 1794648620,
+            "updated_at": 1794648620,
+            "billing_statement_prefix": "QTCC3YLZ",
+            "next_billing_statement_sequence_number": "1"
+        },
+        "livemode": false,
+        "metadata": null,
+        "resource": "setup_intent",
+        "created_at": 1794648667,
+        "return_url": "https://example.com/features/saved-payment-methods?setup_intent_client_secret=si_xxxxx_secret_xxxxx&from_redirect=yes",
+        "updated_at": 1794648704,
+        "description": null,
+        "next_action": null,
+        "client_secret": "si_xxxxx_secret_xxxxx",
+        "payment_methods": [
+            "gcash"
+        ],
+        "payment_method_id": "pm_xxxxx"
+    },
+    "type": "setup_intent.succeeded",
+    "livemode": false,
+    "resource": "event",
+    "created_at": 1794648704,
+    "updated_at": 1794648704,
+    "pending_webhooks": 1,
+    "previous_attributes": {
+        "status": "awaiting_action"
+    }
+}

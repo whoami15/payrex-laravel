@@ -1,0 +1,25 @@
+{
+    "id": "evt_xxxxx",
+    "data": {
+        "id": "re_xxxxx",
+        "amount": 15000,
+        "reason": "others",
+        "status": "succeeded",
+        "remarks": "v2 verification",
+        "currency": "PHP",
+        "livemode": false,
+        "metadata": null,
+        "resource": "refund",
+        "created_at": 1794648775,
+        "payment_id": "pay_xxxxx",
+        "updated_at": 1794648775,
+        "description": null
+    },
+    "type": "refund.created",
+    "livemode": false,
+    "resource": "event",
+    "created_at": 1794648775,
+    "updated_at": 1794648775,
+    "pending_webhooks": 3,
+    "previous_attributes": []
+}

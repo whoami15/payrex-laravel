@@ -1,0 +1,37 @@
+{
+  "id": "si_xxxxx",
+  "resource": "setup_intent",
+  "livemode": false,
+  "client_secret": "si_xxxxx_secret_xxxxx",
+  "next_action": null,
+  "payment_methods": [
+    "gcash",
+    "maya"
+  ],
+  "return_url": null,
+  "status": "awaiting_payment_method",
+  "usage": "off_session",
+  "customer": {
+    "id": "cus_xxxxx",
+    "resource": "customer",
+    "billing": null,
+    "billing_statement_prefix": "A3SXOAW5",
+    "currency": "PHP",
+    "email": "juan@example.com",
+    "livemode": false,
+    "name": "Juan Dela Cruz",
+    "next_billing_statement_sequence_number": "1",
+    "metadata": {
+      "internal_id": "42"
+    },
+    "created_at": 1794559626,
+    "updated_at": 1794559626
+  },
+  "description": "Save for later",
+  "metadata": {
+    "plan": "pro"
+  },
+  "payment_method_id": null,
+  "created_at": 1794559626,
+  "updated_at": 1794559626
+}

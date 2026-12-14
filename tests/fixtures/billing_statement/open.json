@@ -1,0 +1,59 @@
+{
+  "id": "bstm_xxxxx",
+  "resource": "billing_statement",
+  "amount": 99900,
+  "currency": "PHP",
+  "billing_details_collection": "auto",
+  "customer_id": "cus_xxxxx",
+  "description": null,
+  "due_at": 1774396800,
+  "finalized_at": 1774332976,
+  "billing_statement_number": "QTC86RKZ-0001",
+  "billing_statement_url": "https://bill.payrexhq.com/b/test_bstm_xxxxx_secret_xxxxx",
+  "line_items": [
+    {
+      "id": "bstm_li_xxxxx",
+      "resource": "billing_statement_line_item",
+      "description": "Pro Plan - Monthly",
+      "billing_statement_id": "bstm_xxxxx",
+      "livemode": false,
+      "quantity": 1,
+      "unit_price": 99900,
+      "created_at": 1774332816,
+      "updated_at": 1774332816
+    }
+  ],
+  "livemode": false,
+  "metadata": null,
+  "payment_intent": {
+    "id": "pi_xxxxx",
+    "livemode": false,
+    "client_secret": "pi_xxxxx_secret_xxxxx",
+    "latest_payment": null,
+    "merchant_id": "merc_xxxxx",
+    "status": "awaiting_payment_method",
+    "statement_descriptor": null,
+    "created_at": 1774332976,
+    "updated_at": 1774332976
+  },
+  "setup_future_usage": null,
+  "status": "open",
+  "statement_descriptor": null,
+  "billing_statement_merchant_name": null,
+  "payment_settings": {
+    "payment_methods": [
+      "bdo_installment",
+      "card",
+      "gcash",
+      "maya",
+      "qrph"
+    ]
+  },
+  "customer": {
+    "id": "cus_xxxxx",
+    "name": "Ana Garcia",
+    "email": "ana.garcia@example.com"
+  },
+  "created_at": 1774332815,
+  "updated_at": 1774332976
+}

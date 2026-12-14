@@ -1,0 +1,15 @@
+{
+    "id": "po_xxxxx",
+    "resource": "payout",
+    "amount": 1520294,
+    "destination": {
+        "account_name": "My Company XYZ",
+        "account_number": "123123217362122",
+        "bank_name": "My Test Bank"
+    },
+    "livemode": false,
+    "net_amount": 1500000,
+    "status": "successful",
+    "created_at": 1747235098,
+    "updated_at": 1747263620
+}

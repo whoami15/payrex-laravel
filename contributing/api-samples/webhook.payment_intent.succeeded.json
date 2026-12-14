@@ -1,0 +1,76 @@
+{
+    "id": "evt_xxxxx",
+    "data": {
+        "id": "pi_xxxxx",
+        "amount": 15000,
+        "status": "succeeded",
+        "currency": "PHP",
+        "livemode": false,
+        "metadata": null,
+        "resource": "payment_intent",
+        "created_at": 1794648729,
+        "return_url": null,
+        "updated_at": 1794648729,
+        "description": "Charge on a saved payment method",
+        "next_action": null,
+        "client_secret": "pi_xxxxx_secret_xxxxx",
+        "latest_payment": {
+            "id": "pay_xxxxx",
+            "fee": 345,
+            "amount": 15000,
+            "origin": "api",
+            "status": "paid",
+            "billing": {
+                "name": "Juan Dela Cruz",
+                "email": "juan@example.com",
+                "phone": null,
+                "address": {
+                    "city": null,
+                    "line1": null,
+                    "line2": null,
+                    "state": null,
+                    "country": null,
+                    "postal_code": null
+                }
+            },
+            "currency": "PHP",
+            "livemode": false,
+            "metadata": null,
+            "refunded": false,
+            "resource": "payment",
+            "created_at": 1794648729,
+            "net_amount": 14541,
+            "updated_at": 1794648729,
+            "description": "Charge on a saved payment method",
+            "payment_method": {
+                "type": "gcash"
+            },
+            "amount_refunded": 0,
+            "payment_intent_id": "pi_xxxxx"
+        },
+        "amount_received": 15000,
+        "payment_methods": [
+            "gcash"
+        ],
+        "amount_capturable": 0,
+        "payment_method_id": "pm_xxxxx",
+        "last_payment_error": null,
+        "statement_descriptor": null,
+        "payment_method_options": {
+            "card": {
+                "capture_type": "automatic"
+            }
+        }
+    },
+    "type": "payment_intent.succeeded",
+    "livemode": false,
+    "resource": "event",
+    "created_at": 1794648729,
+    "updated_at": 1794648729,
+    "pending_webhooks": 3,
+    "previous_attributes": {
+        "status": "processing",
+        "amount_received": 0,
+        "amount_capturable": 0
+    }
+}

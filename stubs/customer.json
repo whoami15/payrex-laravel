@@ -1,0 +1,16 @@
+{
+  "id": "cus_xxxxx",
+  "resource": "customer",
+  "billing": null,
+  "billing_statement_prefix": "A3SXOAW5",
+  "currency": "PHP",
+  "email": "juan@example.com",
+  "livemode": false,
+  "name": "Juan Dela Cruz",
+  "next_billing_statement_sequence_number": "1",
+  "metadata": {
+    "internal_id": "42"
+  },
+  "created_at": 1794559626,
+  "updated_at": 1794559626
+}

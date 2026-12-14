@@ -1,0 +1,9 @@
+{
+  "errors": [
+    {
+      "code": "resource_not_found",
+      "detail": "Payment method with id pm_doesnotexist does not exist. Provide a valid payment method id.",
+      "parameter": "payment_method_id"
+    }
+  ]
+}

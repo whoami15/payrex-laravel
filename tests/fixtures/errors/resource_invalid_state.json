@@ -1,0 +1,8 @@
+{
+    "errors": [
+        {
+            "code": "resource_invalid_state",
+            "detail": "Billing statement with id bstm_xxxxx is in draft status. Only billing statements with 'open' or 'uncollectible' status can be voided."
+        }
+    ]
+}

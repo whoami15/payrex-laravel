@@ -1,0 +1,8 @@
+{
+  "errors": [
+    {
+      "code": "route_not_found",
+      "detail": "Request URL (GET: /payouts) does not exist. Please see https://docs.payrexhq.com/docs or contact us through chat support."
+    }
+  ]
+}
